@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODMAS Quest - Master Math Operations</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap)" rel="stylesheet">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles"></div>
+    
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Main Menu Screen -->
+    <div id="menu-screen" class="screen active">
+        <div class="logo-container">
+            <h1 class="game-logo">
+                <span class="logo-letter" data-letter="B">B</span>
+                <span class="logo-letter" data-letter="O">O</span>
+                <span class="logo-letter" data-letter="D">D</span>
+                <span class="logo-letter" data-letter="M">M</span>
+                <span class="logo-letter" data-letter="A">A</span>
+                <span class="logo-letter" data-letter="S">S</span>
+            </h1>
+            <h2 class="game-subtitle">QUEST</h2>
+            <p class="game-tagline">Master the Order of Operations</p>
+        </div>
+        
+        <div class="menu-buttons">
+            <button class="menu-btn primary" id="play-btn">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">Play Game</span>
+            </button>
+            <button class="menu-btn" id="tutorial-btn">
+                <span class="btn-icon">📖</span>
+                <span class="btn-text">How to Play</span>
+            </button>
+            <button class="menu-btn" id="highscores-btn">
+                <span class="btn-icon">🏆</span>
+                <span class="btn-text">High Scores</span>
+            </button>
+        </div>
+
+        <div class="bodmas-preview">
+            <div class="bodmas-item" data-tooltip="Brackets">
+                <span class="bodmas-symbol">()</span>
+                <span class="bodmas-label">Brackets</span>
+            </div>
+            <div class="bodmas-item" data-tooltip="Orders (Powers)">
+                <span class="bodmas-symbol">x²</span>
+                <span class="bodmas-label">Orders</span>
+            </div>
+            <div class="bodmas-item" data-tooltip="Division">
+                <span class="bodmas-symbol">÷</span>
+                <span class="bodmas-label">Division</span>
+            </div>
+            <div class="bodmas-item" data-tooltip="Multiplication">
+                <span class="bodmas-symbol">×</span>
+                <span class="bodmas-label">Multiply</span>
+            </div>
+            <div class="bodmas-item" data-tooltip="Addition">
+                <span class="bodmas-symbol">+</span>
+                <span class="bodmas-label">Addition</span>
+            </div>
+            <div class="bodmas-item" data-tooltip="Subtraction">
+                <span class="bodmas-symbol">−</span>
+                <span class="bodmas-label">Subtract</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div id="level-screen" class="screen">
+        <button class="back-btn" id="level-back-btn">← Back</button>
+        <h2 class="screen-title">Select Difficulty</h2>
+        
+        <div class="level-cards">
+            <div class="level-card" data-level="easy">
+                <div class="level-icon">🌱</div>
+                <h3>Easy</h3>
+                <p>Simple expressions with + and −</p>
+                <div class="level-stats">
+                    <span>5 Rounds</span>
+                    <span>90s Timer</span>
+                </div>
+            </div>
+            <div class="level-card" data-level="medium">
+                <div class="level-icon">⚡</div>
+                <h3>Medium</h3>
+                <p>Includes × and ÷ operations</p>
+                <div class="level-stats">
+                    <span>7 Rounds</span>
+                    <span>75s Timer</span>
+                </div>
+            </div>
+            <div class="level-card" data-level="hard">
+                <div class="level-icon">🔥</div>
+                <h3>Hard</h3>
+                <p>Complex expressions with brackets</p>
+                <div class="level-stats">
+                    <span>10 Rounds</span>
+                    <span>60s Timer</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Screen -->
+    <div id="tutorial-screen" class="screen">
+        <button class="back-btn" id="tutorial-back-btn">← Back</button>
+        <h2 class="screen-title">How to Play</h2>
+        
+        <div class="tutorial-content">
+            <div class="tutorial-section">
+                <h3>🎯 Objective</h3>
+                <p>Solve math expressions by clicking operators in the correct BODMAS order!</p>
+            </div>
+            
+            <div class="tutorial-section">
+                <h3>📐 BODMAS Rules</h3>
+                <div class="bodmas-rules">
+                    <div class="rule"><span class="rule-letter">B</span>rackets first</div>
+                    <div class="rule"><span class="rule-letter">O</span>rders (powers/roots)</div>
+                    <div class="rule"><span class="rule-letter">D</span>ivision & <span class="rule-letter">M</span>ultiplication (left to right)</div>
+                    <div class="rule"><span class="rule-letter">A</span>ddition & <span class="rule-letter">S</span>ubtraction (left to right)</div>
+                </div>
+            </div>
+            
+            <div class="tutorial-section">
+                <h3>🎮 Gameplay</h3>
+                <div class="tutorial-example">
+                    <p>Example: <code>8 + 2 × 5</code></p>
+                    <p>1. Click <code>×</code> first (multiplication before addition)</p>
+                    <p>2. Expression becomes: <code>8 + 10</code></p>
+                    <p>3. Click <code>+</code> to get final answer: <code>18</code></p>
+                </div>
+            </div>
+            
+            <div class="tutorial-section">
+                <h3>⭐ Scoring</h3>
+                <ul>
+                    <li>+100 points per correct step</li>
+                    <li>Streak bonus: ×2 after 3 correct, ×3 after 5!</li>
+                    <li>Time bonus for quick answers</li>
+                    <li>-50 points for wrong answers</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="menu-btn primary" id="tutorial-play-btn">Start Playing!</button>
+    </div>
+
+    <!-- High Scores Screen -->
+    <div id="highscores-screen" class="screen">
+        <button class="back-btn" id="scores-back-btn">← Back</button>
+        <h2 class="screen-title">🏆 High Scores</h2>
+        
+        <div class="scores-container">
+            <div class="score-tabs">
+                <button class="score-tab active" data-tab="easy">Easy</button>
+                <button class="score-tab" data-tab="medium">Medium</button>
+                <button class="score-tab" data-tab="hard">Hard</button>
+            </div>
+            <div id="scores-list" class="scores-list">
+                <!-- Scores populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="game-stat">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score-display">0</span>
+            </div>
+            <div class="game-stat timer-stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer-display">90</span>
+            </div>
+            <div class="game-stat">
+                <span class="stat-label">Round</span>
+                <span class="stat-value"><span id="round-display">1</span>/<span id="total-rounds">5</span></span>
+            </div>
+        </div>
+
+        <div class="streak-container" id="streak-container">
+            <div class="streak-flames">🔥</div>
+            <span class="streak-text">Streak: <span id="streak-count">0</span></span>
+            <span class="streak-multiplier" id="streak-multiplier">×1</span>
+        </div>
+
+        <div class="expression-container">
+            <div class="expression-wrapper">
+                <div id="expression-display" class="expression-display">
+                    <!-- Expression elements populated by JS -->
+                </div>
+            </div>
+            <div class="step-indicator">
+                <span>Step <span id="step-number">1</span></span>
+            </div>
+        </div>
+
+        <div id="feedback-container" class="feedback-container">
+            <!-- Feedback messages -->
+        </div>
+
+        <div class="steps-history" id="steps-history">
+            <h4>Steps Taken:</h4>
+            <div id="steps-list" class="steps-list"></div>
+        </div>
+
+        <button class="pause-btn" id="pause-btn">⏸️</button>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal">
+        <div class="modal-content">
+            <h2>Game Paused</h2>
+            <div class="pause-stats">
+                <p>Score: <span id="pause-score">0</span></p>
+                <p>Round: <span id="pause-round">1</span></p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="resume-btn">Resume</button>
+                <button class="modal-btn" id="quit-btn">Quit to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+        <div class="result-content">
+            <div class="result-header">
+                <h2 id="result-title">Level Complete!</h2>
+                <div class="result-stars" id="result-stars">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+            </div>
+            
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="result-label">Final Score</span>
+                    <span class="result-value" id="final-score">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">Accuracy</span>
+                    <span class="result-value" id="accuracy">0%</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">Best Streak</span>
+                    <span class="result-value" id="best-streak">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">Time Bonus</span>
+                    <span class="result-value" id="time-bonus">+0</span>
+                </div>
+            </div>
+
+            <div class="result-breakdown">
+                <h3>Performance Breakdown</h3>
+                <div class="breakdown-bars">
+                    <div class="breakdown-item">
+                        <span>Correct</span>
+                        <div class="breakdown-bar">
+                            <div class="breakdown-fill correct" id="correct-bar"></div>
+                        </div>
+                        <span id="correct-count">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Wrong</span>
+                        <div class="breakdown-bar">
+                            <div class="breakdown-fill wrong" id="wrong-bar"></div>
+                        </div>
+                        <span id="wrong-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="new-highscore" id="new-highscore">
+                <span>🎉 New High Score! 🎉</span>
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
+                <button class="save-score-btn" id="save-score-btn">Save Score</button>
+            </div>
+
+            <div class="result-buttons">
+                <button class="menu-btn primary" id="play-again-btn">Play Again</button>
+                <button class="menu-btn" id="menu-btn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
